@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyTelemetryForAgent",
+      "Effect": "Allow",
+      "Action": [
+        "logs:FilterLogEvents",
+        "logs:GetLogEvents",
+        "dynamodb:GetItem",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aegisops/pipeline:*",
+        "arn:aws:dynamodb:*:*:table/aegisops-state"
+      ]
+    },
+    {
+      "Sid": "BoundedRemediationTools",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:SendMessage",
+        "s3:PutObject",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": [
+        "arn:aws:sqs:*:*:aegisops-events",
+        "arn:aws:sqs:*:*:aegisops-events-dlq",
+        "arn:aws:s3:::aegisops-quarantine/quarantine/*",
+        "arn:aws:dynamodb:*:*:table/aegisops-state"
+      ]
+    },
+    {
+      "Sid": "BedrockInferenceOnly",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel"
+      ],
+      "Resource": "arn:aws:bedrock:*::foundation-model/anthropic.claude-3-haiku-20240307-v1:0"
+    }
+  ]
+}
